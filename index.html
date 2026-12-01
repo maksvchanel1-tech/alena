@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#fdfbf9" />
+  <meta name="description" content="Торты и десерты ручной работы от семейной кондитерской Алёны Воронцовой в Ижевске. Свежие десерты, индивидуальные заказы и доставка." />
+  <title>Семейная кондитерская Алёны Воронцовой — Ижевск</title>
+  <style>
+    :root {
+      --cream: #fdfbf9;
+      --paper: #fff;
+      --ink: #26222b;
+      --muted: #716b75;
+      --lavender: #8b6ba8;
+      --lilac: #a989c5;
+      --pale: #f2edf5;
+      --gold: #c6a66a;
+      --line: #eee8e8;
+      --shadow: 0 16px 45px rgba(58, 42, 59, .08);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--cream);
+      color: var(--ink);
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.6;
+    }
+    a { color: inherit; text-decoration: none; }
+    button, input, select { font: inherit; }
+    .container { width: min(1160px, calc(100% - 44px)); margin-inline: auto; }
+    .topbar { border-bottom: 1px solid var(--line); background: rgba(253, 251, 249, .92); }
+    .header-inner { min-height: 82px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { display: flex; align-items: center; gap: 12px; min-width: 260px; }
+    .brand-mark { width: 46px; height: 46px; display: grid; place-items: center; border-radius: 16px; color: #fff; background: linear-gradient(145deg, var(--lilac), var(--lavender)); font-size: 22px; box-shadow: 0 7px 18px rgba(139, 107, 168, .22); }
+    .brand-name { font-family: Georgia, "Times New Roman", serif; font-size: 16px; line-height: 1.25; font-weight: 700; }
+    .brand-name span { display: block; color: var(--lavender); font-size: 13px; font-family: inherit; font-weight: 400; margin-top: 3px; }
+    .header-info { display: flex; align-items: center; gap: 25px; color: var(--muted); font-size: 13px; }
+    .rating { color: var(--ink); white-space: nowrap; font-weight: 700; }
+    .rating span { color: var(--gold); }
+    .address { max-width: 250px; }
+    .phone { color: var(--ink); white-space: nowrap; font-weight: 700; }
+    .hero { padding: 66px 0 82px; overflow: hidden; }
+    .hero-grid { display: grid; grid-template-columns: 1.04fr .96fr; align-items: center; gap: 50px; }
+    .eyebrow { color: var(--lavender); text-transform: uppercase; letter-spacing: .15em; font-size: 11px; font-weight: 800; }
+    h1, h2, h3, p { margin-top: 0; }
+    h1 { max-width: 670px; margin: 17px 0 18px; font-family: Georgia, "Times New Roman", serif; font-size: clamp(38px, 5vw, 61px); line-height: 1.08; letter-spacing: -.035em; font-weight: 600; }
+    .hero-copy { max-width: 590px; margin-bottom: 28px; color: var(--muted); font-size: 17px; }
+    .hero-copy strong { color: var(--ink); font-weight: 600; }
+    .button-row { display: flex; flex-wrap: wrap; gap: 12px; }
+    .btn { display: inline-flex; min-height: 50px; align-items: center; justify-content: center; padding: 0 22px; border: 1px solid transparent; border-radius: 14px; cursor: pointer; font-weight: 700; transition: transform .2s, box-shadow .2s, background .2s; }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-primary { background: var(--lavender); color: #fff; box-shadow: 0 8px 18px rgba(139, 107, 168, .22); }
+    .btn-primary:hover { background: #795991; box-shadow: 0 12px 25px rgba(139, 107, 168, .28); }
+    .btn-secondary { color: var(--lavender); border-color: #ded2e7; background: rgba(255,255,255,.55); }
+    .btn-secondary:hover { background: var(--pale); }
+    .hero-note { margin-top: 19px; color: var(--muted); font-size: 12px; }
+    .hero-art { position: relative; min-height: 410px; display: grid; place-items: center; }
+    .hero-photo { display: block; width: 100%; height: 410px; border-radius: 28px; object-fit: cover; object-position: center; box-shadow: var(--shadow); }
+    .art-halo { position: absolute; width: min(390px, 90%); aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle at 45% 40%, #fff 0, #f7eff9 57%, #efe4f2 100%); }
+    .cake-scene { position: relative; width: min(420px, 100%); height: 350px; display: grid; place-items: center; }
+    .cake-shadow { position: absolute; width: 76%; height: 30px; bottom: 38px; border-radius: 50%; background: rgba(87, 62, 87, .13); filter: blur(12px); }
+    .cake-plate { position: absolute; bottom: 45px; width: 82%; height: 24px; border-radius: 50%; background: linear-gradient(#fff, #e7dfe6); box-shadow: 0 9px 18px rgba(54, 39, 54, .12); }
+    .cake { position: absolute; bottom: 64px; width: 57%; height: 156px; border-radius: 24px 24px 15px 15px; background: linear-gradient(90deg, #efd4d9, #fff0ee 18%, #f8e5e2 75%, #e7c4cf); box-shadow: inset 0 -15px 0 rgba(198, 140, 155, .15), inset 0 14px 0 #fff8f5; }
+    .cake::before { content: ""; position: absolute; left: -4%; right: -4%; top: -15px; height: 33px; border-radius: 50%; background: #fff8f5; border: 2px solid #f2dfe1; }
+    .cake::after { content: ""; position: absolute; inset: 42px 0 auto; height: 8px; background: rgba(255,255,255,.75); box-shadow: 0 50px rgba(255,255,255,.72); }
+    .flower { position: absolute; z-index: 1; top: 85px; left: 36%; color: #b58ac2; font-size: 36px; text-shadow: 17px 9px #e3b8c0, 36px -2px #f0d9a4, 51px 12px #a989c5; }
+    .berry { position: absolute; z-index: 2; top: 105px; left: 47%; width: 17px; height: 21px; border-radius: 60% 60% 70% 70%; background: #d66d7b; transform: rotate(25deg); box-shadow: 13px 9px 0 #cb536d, 29px -1px 0 #df8790; }
+    .floating-tag { position: absolute; z-index: 3; padding: 12px 16px; border: 1px solid rgba(255,255,255,.85); border-radius: 15px; background: rgba(255,255,255,.88); box-shadow: var(--shadow); font-size: 12px; font-weight: 700; }
+    .tag-top { top: 45px; right: 2%; transform: rotate(4deg); }
+    .tag-bottom { left: 0; bottom: 39px; transform: rotate(-4deg); color: var(--lavender); }
+    .section { padding: 76px 0; }
+    .section-soft { background: #f8f4f8; }
+    .section-heading { display: flex; align-items: end; justify-content: space-between; gap: 25px; margin-bottom: 30px; }
+    .section-heading h2 { margin: 8px 0 0; font-family: Georgia, "Times New Roman", serif; font-size: clamp(30px, 4vw, 42px); line-height: 1.15; font-weight: 600; }
+    .section-heading p { max-width: 380px; margin: 0 0 4px; color: var(--muted); font-size: 14px; }
+    .dessert-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; align-items: start; }
+    .dessert-card { min-height: 286px; overflow: hidden; border: 1px solid #f0e9ed; border-radius: 21px; background: var(--paper); box-shadow: 0 8px 24px rgba(45, 33, 46, .04); transition: transform .2s, box-shadow .2s; }
+    .dessert-card.no-image { min-height: 0; }
+    .dessert-card:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
+    .dessert-art { height: 190px; display: grid; place-items: center; overflow: hidden; background: linear-gradient(140deg, #f5eaf2, #fbf4ee); font-size: 56px; }
+    .dessert-art img { display: block; width: 100%; height: 100%; object-fit: cover; }
+    .gallery-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .gallery-item { position: relative; overflow: hidden; min-height: 300px; margin: 0; border-radius: 21px; background: var(--pale); box-shadow: var(--shadow); }
+    .gallery-item img { display: block; width: 100%; height: 100%; min-height: 300px; object-fit: cover; transition: transform .35s; }
+    .gallery-item:hover img { transform: scale(1.035); }
+    .gallery-item figcaption { position: absolute; right: 12px; bottom: 12px; left: 12px; padding: 10px 13px; border-radius: 12px; background: rgba(255,255,255,.9); font-size: 13px; font-weight: 700; }
+    .pickup-photo { display: block; width: 100%; height: 235px; margin: 22px 0 0; border-radius: 18px; object-fit: cover; box-shadow: 0 12px 30px rgba(0,0,0,.2); }
+    .pickup-caption { margin: 9px 0 0; color: #d6cfd8; font-size: 13px; }
+    .dessert-card:nth-child(2) .dessert-art { background: linear-gradient(140deg, #edf2de, #fcf5df); }
+    .dessert-card:nth-child(3) .dessert-art { background: linear-gradient(140deg, #f9e7e8, #fff3e8); }
+    .dessert-card:nth-child(4) .dessert-art { background: linear-gradient(140deg, #f7eddf, #f1e9f5); }
+    .dessert-card:nth-child(5) .dessert-art { background: linear-gradient(140deg, #ece8f4, #f8e9ed); }
+    .dessert-card:nth-child(6) .dessert-art { background: linear-gradient(140deg, #f5eedc, #eee8f2); }
+    .dessert-content { padding: 18px 19px 20px; }
+    .dessert-content h3 { min-height: 48px; margin: 0 0 6px; font-size: 17px; line-height: 1.4; }
+    .dessert-content p { min-height: 40px; margin: 0; color: var(--muted); font-size: 13px; }
+    .price { display: inline-block; margin-top: 11px; color: var(--lavender); font-weight: 800; font-size: 16px; }
+    .builder-grid { display: grid; grid-template-columns: .9fr 1.1fr; gap: 50px; align-items: center; }
+    .builder-copy h2 { max-width: 450px; margin: 9px 0 15px; font-family: Georgia, "Times New Roman", serif; font-size: clamp(31px, 4vw, 44px); line-height: 1.15; font-weight: 600; }
+    .builder-copy p { color: var(--muted); }
+    .builder-points { display: grid; gap: 10px; margin-top: 23px; color: var(--muted); font-size: 14px; }
+    .builder-points span::before { content: "✦"; margin-right: 9px; color: var(--gold); }
+    .builder-card { padding: 28px; border: 1px solid #eee5f0; border-radius: 24px; background: #fff; box-shadow: var(--shadow); }
+    .builder-card h3 { margin: 0 0 21px; font-family: Georgia, "Times New Roman", serif; font-size: 24px; }
+    .field { margin-bottom: 17px; }
+    .field label { display: block; margin-bottom: 7px; font-size: 13px; font-weight: 700; }
+    .field select, .field input { width: 100%; height: 48px; padding: 0 13px; border: 1px solid #e8e0e9; border-radius: 11px; background: #fdfbfd; color: var(--ink); outline: none; }
+    .field select:focus, .field input:focus { border-color: var(--lilac); box-shadow: 0 0 0 3px rgba(169, 137, 197, .15); }
+    .builder-card .btn { width: 100%; margin-top: 3px; }
+    .form-note { margin: 12px 0 0; color: var(--muted); text-align: center; font-size: 11px; }
+    .contact { padding: 75px 0; background: #2f2933; color: #fff; }
+    .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 42px; align-items: start; }
+    .contact h2 { margin: 9px 0 14px; font-family: Georgia, "Times New Roman", serif; font-size: clamp(32px, 4vw, 43px); line-height: 1.15; font-weight: 600; }
+    .contact-intro { max-width: 460px; color: #d6cfd8; }
+    .contact-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .contact-item { padding: 18px; border: 1px solid rgba(255,255,255,.13); border-radius: 16px; background: rgba(255,255,255,.055); }
+    .contact-item small { display: block; margin-bottom: 5px; color: #c8b5d6; font-size: 11px; text-transform: uppercase; letter-spacing: .1em; }
+    .contact-item strong { font-size: 14px; }
+    .contact-item a:hover { color: #dfc9ee; }
+    .contact-action { margin-top: 22px; }
+    footer { padding: 20px 0; color: #bdb5bf; background: #29242d; font-size: 12px; }
+    .footer-inner { display: flex; justify-content: space-between; gap: 20px; }
+    @media (max-width: 850px) {
+      .header-inner { min-height: 74px; }
+      .header-info { gap: 14px; }
+      .address { display: none; }
+      .hero-grid { gap: 20px; }
+      .hero-art { min-height: 340px; }
+      .cake-scene { transform: scale(.88); }
+      .dessert-grid { grid-template-columns: repeat(2, 1fr); }
+      .builder-grid { gap: 28px; }
+    }
+    @media (max-width: 620px) {
+      .container { width: min(100% - 32px, 480px); }
+      .header-inner { padding: 13px 0; align-items: flex-start; }
+      .brand { min-width: 0; gap: 9px; }
+      .brand-mark { width: 40px; height: 40px; border-radius: 13px; font-size: 19px; flex: 0 0 auto; }
+      .brand-name { font-size: 13px; }
+      .brand-name span { font-size: 11px; }
+      .header-info { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; font-size: 11px; padding-top: 2px; }
+      .phone { font-size: 12px; }
+      .hero { padding: 43px 0 48px; }
+      .hero-grid { grid-template-columns: 1fr; gap: 4px; }
+      h1 { max-width: 520px; margin: 13px 0 14px; font-size: clamp(36px, 10vw, 48px); }
+      .hero-copy { margin-bottom: 21px; font-size: 15px; }
+      .button-row { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
+      .btn { min-height: 48px; padding-inline: 12px; font-size: 13px; }
+      .hero-note { margin-top: 13px; }
+      .hero-art { min-height: 285px; margin-top: -1px; }
+      .cake-scene { transform: scale(.75); }
+      .tag-top { top: 23px; right: 0; }
+      .tag-bottom { left: 0; bottom: 5px; }
+      .section { padding: 55px 0; }
+      .section-heading { display: block; margin-bottom: 22px; }
+      .section-heading h2 { margin-top: 7px; font-size: 32px; }
+      .section-heading p { margin-top: 9px; }
+      .dessert-grid { gap: 11px; }
+      .dessert-card { min-height: 0; border-radius: 16px; }
+      .dessert-art { height: 135px; font-size: 43px; }
+      .gallery-grid { grid-template-columns: 1fr 1fr; gap: 11px; }
+      .gallery-item, .gallery-item img { min-height: 210px; }
+      .hero-photo { height: 285px; border-radius: 21px; }
+      .pickup-photo { height: 210px; }
+      .dessert-content { padding: 13px 12px 15px; }
+      .dessert-content h3 { min-height: 0; font-size: 14px; line-height: 1.35; }
+      .dessert-content p { min-height: 0; font-size: 11px; line-height: 1.45; }
+      .price { margin-top: 8px; font-size: 14px; }
+      .builder-grid, .contact-grid { grid-template-columns: 1fr; gap: 24px; }
+      .builder-copy h2, .contact h2 { font-size: 34px; }
+      .builder-points { margin-top: 16px; }
+      .builder-card { padding: 21px 17px; }
+      .builder-card h3 { font-size: 22px; }
+      .contact { padding: 55px 0; }
+      .contact-cards { gap: 9px; }
+      .contact-item { padding: 14px 12px; }
+      .contact-item strong { font-size: 12px; }
+      .footer-inner { display: block; }
+      .footer-inner span { display: block; margin-top: 4px; }
+    }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { transition-duration: .01ms !important; } }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="На главную">
+        <span class="brand-mark" aria-hidden="true">✿</span>
+        <span class="brand-name">Семейная кондитерская<span>Алёны Воронцовой · Ижевск</span></span>
+      </a>
+      <div class="header-info">
+        <span class="rating">4.7 <span>★</span></span>
+        <span class="address">ЖК Знак, ул. Строителя Николая Шишкина, 5/1</span>
+        <a class="phone" href="tel:+79225065678">+7 (922) 506-56-78</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="eyebrow">Домашняя кондитерская · Ижевск</span>
+          <h1>Торты и десерты ручной работы в ЖК Знак с доставкой по Ижевску</h1>
+          <p class="hero-copy">Свежие торты в наличии каждый день и индивидуальные заказы к вашему празднику. <strong>Перевес торта — в подарок.</strong></p>
+          <div class="button-row">
+            <a class="btn btn-primary" href="#desserts">Выбрать десерт</a>
+            <a class="btn btn-secondary" href="https://vk.com/familybakery18" target="_blank" rel="noopener noreferrer">Заказать в ВК ↗</a>
+          </div>
+          <p class="hero-note">Готовим с душой и только из свежих ингредиентов</p>
+        </div>
+        <div class="hero-art">
+          <img class="hero-photo" src="images/island.png" alt="Торговый островок семейной кондитерской Алёны Воронцовой в ТЦ" />
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-soft" id="desserts">
+      <div class="container">
+        <div class="section-heading">
+          <div><span class="eyebrow">Наши любимые вкусы</span><h2>Популярные десерты и цены</h2></div>
+          <p>Каждый десерт готовим небольшими партиями, чтобы он был по-настоящему свежим.</p>
+        </div>
+        <div class="dessert-grid">
+          <article class="dessert-card"><div class="dessert-art"><img src="images/bento.png" alt="Бенто-торт с кремовым декором и лентами" loading="lazy" /></div><div class="dessert-content"><h3>Бенто-торт с кремовыми цветами</h3><p>Надпись на ваш выбор. Можно дополнить набором капкейков.</p><span class="price">от 1 200 ₽</span></div></article>
+          <article class="dessert-card no-image"><div class="dessert-content"><h3>Торт «Киви»</h3><p>Ванильный бисквит, крем-чиз и яркое киви конфи.</p><span class="price">от 1 300 ₽</span></div></article>
+          <article class="dessert-card no-image"><div class="dessert-content"><h3>«Клубника-пломбир»</h3><p>Нежный сливочный вкус с ягодным декором.</p><span class="price">от 1 200 ₽</span></div></article>
+          <article class="dessert-card"><div class="dessert-art"><img src="images/star.png" alt="Муссовые пирожные" loading="lazy" /></div><div class="dessert-content"><h3>Муссовые пирожные</h3><p>Манго, персик-вишня, арахис или фисташка.</p><span class="price">380–400 ₽</span></div></article>
+          <article class="dessert-card"><div class="dessert-art"><img src="images/passport.png" alt="Индивидуальный торт по заказу" loading="lazy" /></div><div class="dessert-content"><h3>Торт по вашему эскизу</h3><p>Свадебный, на 14-летие, фигурный и любой особенный.</p><span class="price">Расчёт по весу</span></div></article>
+          <article class="dessert-card no-image"><div class="dessert-content"><h3>Мастер-классы</h3><p>Для начинающих кондитеров — учимся создавать красоту.</p><span class="price">Запись в группу</span></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="gallery">
+      <div class="container">
+        <div class="section-heading">
+          <div><span class="eyebrow">С любовью к деталям</span><h2>Примеры наших работ</h2></div>
+          <p>Каждый торт создаём вручную — с индивидуальным декором для вашего праздника.</p>
+        </div>
+        <div class="gallery-grid">
+          <figure class="gallery-item"><img src="images/bento.png" alt="Торт в леопардовом оформлении с золотыми лентами" loading="lazy" /><figcaption>Яркий дизайн с характером</figcaption></figure>
+          <figure class="gallery-item"><img src="images/passport.png" alt="Индивидуальный праздничный торт" loading="lazy" /><figcaption>Праздничный торт с декором</figcaption></figure>
+          <figure class="gallery-item"><img src="images/star.png" alt="Муссовый десерт ручной работы" loading="lazy" /><figcaption>Торт с вашей историей</figcaption></figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="order">
+      <div class="container builder-grid">
+        <div class="builder-copy">
+          <span class="eyebrow">В пару кликов</span>
+          <h2>Соберём сладкий заказ для вашего праздника</h2>
+          <p>Выберите десерт, любимую начинку и дату — мы откроем ВК с уже подготовленным сообщением.</p>
+          <div class="builder-points"><span>Подскажем с размером и оформлением</span><span>Уточним стоимость и наличие лично</span><span>Доставим по Ижевску через Яндекс</span></div>
+        </div>
+        <form class="builder-card" id="orderForm">
+          <h3>Ваш будущий десерт</h3>
+          <div class="field"><label for="dessertType">Тип десерта</label><select id="dessertType" name="dessertType"><option>Торт</option><option>Бенто-торт</option><option>Муссовые пирожные</option><option>Индивидуальный торт</option><option>Мастер-класс</option></select></div>
+          <div class="field"><label for="filling">Начинка</label><select id="filling" name="filling"><option>Клубника-пломбир</option><option>Киви</option><option>Манго-маракуйя</option><option>Шоколад-карамель</option></select></div>
+          <div class="field"><label for="date">Дата праздника</label><input id="date" name="date" type="date" /></div>
+          <button class="btn btn-primary" type="submit">Оформить заказ в ВК ↗</button>
+          <p class="form-note">Заказ подтвердим и обсудим детали в переписке.</p>
+        </form>
+      </div>
+    </section>
+
+    <section class="contact" id="contacts">
+      <div class="container contact-grid">
+        <div><span class="eyebrow">Будем рады вам</span><h2>Сладкое счастье — совсем рядом</h2><p class="contact-intro">Заглядывайте за десертом, заказывайте к празднику или напишите нам — поможем выбрать вкус и оформление.</p><img class="pickup-photo" src="images/island.png" alt="Витрина семейной кондитерской в торговом центре" loading="lazy" /><p class="pickup-caption">Наша витрина в ТЦ, свежие десерты в наличии каждый день</p><div class="contact-action"><a class="btn btn-primary" href="https://vk.com/familybakery18" target="_blank" rel="noopener noreferrer">Написать в ВК ↗</a></div></div>
+        <div class="contact-cards">
+          <div class="contact-item"><small>Адрес</small><strong>ЖК Знак, ул. Строителя Николая Шишкина, 5/1</strong></div>
+          <div class="contact-item"><small>Телефон</small><strong><a href="tel:+79225065678">+7 (922) 506-56-78</a></strong></div>
+          <div class="contact-item"><small>Режим работы</small><strong>Ежедневно, 10:00–21:00</strong></div>
+          <div class="contact-item"><small>Доставка</small><strong>Через Яндекс по Ижевску</strong></div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer><div class="container footer-inner"><strong>Семейная кондитерская Алёны Воронцовой</strong><span>С любовью к каждому кусочку · Ижевск</span></div></footer>
+  <script>
+    const orderForm = document.getElementById('orderForm');
+    const dateInput = document.getElementById('date');
+    const today = new Date();
+    dateInput.min = new Date(today.getTime() - today.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+
+    orderForm.addEventListener('submit', (event) => {
+      event.preventDefault();
+      const dessert = document.getElementById('dessertType').value;
+      const filling = document.getElementById('filling').value;
+      const date = dateInput.value
+        ? new Date(`${dateInput.value}T00:00:00`).toLocaleDateString('ru-RU')
+        : 'пока не определилась';
+      const message = `Здравствуйте! Хочу заказать: ${dessert}. Начинка: ${filling}. Дата праздника: ${date}. Подскажите, пожалуйста, по стоимости и оформлению.`;
+      window.open(`https://vk.com/im?sel=-131852851&text=${encodeURIComponent(message)}`, '_blank', 'noopener,noreferrer');
+    });
+  </script>
+</body>
+</html>
