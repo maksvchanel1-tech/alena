@@ -76,15 +76,15 @@
     .section-heading { display: flex; align-items: end; justify-content: space-between; gap: 25px; margin-bottom: 30px; }
     .section-heading h2 { margin: 8px 0 0; font-family: Georgia, "Times New Roman", serif; font-size: clamp(30px, 4vw, 42px); line-height: 1.15; font-weight: 600; }
     .section-heading p { max-width: 380px; margin: 0 0 4px; color: var(--muted); font-size: 14px; }
-    .dessert-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; align-items: start; }
-    .dessert-card { min-height: 286px; overflow: hidden; border: 1px solid #f0e9ed; border-radius: 21px; background: var(--paper); box-shadow: 0 8px 24px rgba(45, 33, 46, .04); transition: transform .2s, box-shadow .2s; }
-    .dessert-card.no-image { min-height: 0; }
+    .dessert-grid { display: grid; grid-template-columns: repeat(3, 1fr); grid-auto-rows: 1fr; gap: 18px; align-items: stretch; }
+    .dessert-card { display: flex; min-height: 286px; overflow: hidden; border: 1px solid #f0e9ed; border-radius: 21px; background: var(--paper); box-shadow: 0 8px 24px rgba(45, 33, 46, .04); transition: transform .2s, box-shadow .2s; }
+    .dessert-card.no-image { min-height: 286px; }
     .dessert-card:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
     .dessert-art { height: 190px; display: grid; place-items: center; overflow: hidden; background: linear-gradient(140deg, #f5eaf2, #fbf4ee); font-size: 56px; }
     .dessert-art img { display: block; width: 100%; height: 100%; object-fit: cover; }
     .gallery-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
-    .gallery-item { position: relative; overflow: hidden; min-height: 300px; margin: 0; border-radius: 21px; background: var(--pale); box-shadow: var(--shadow); }
-    .gallery-item img { display: block; width: 100%; height: 100%; min-height: 300px; object-fit: cover; transition: transform .35s; }
+    .gallery-item { position: relative; overflow: hidden; aspect-ratio: 4 / 5; margin: 0; border-radius: 21px; background: var(--pale); box-shadow: var(--shadow); }
+    .gallery-item img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center 75%; transition: transform .35s; }
     .gallery-item:hover img { transform: scale(1.035); }
     .gallery-item figcaption { position: absolute; right: 12px; bottom: 12px; left: 12px; padding: 10px 13px; border-radius: 12px; background: rgba(255,255,255,.9); font-size: 13px; font-weight: 700; }
     .pickup-photo { display: block; width: 100%; height: 235px; margin: 22px 0 0; border-radius: 18px; object-fit: cover; box-shadow: 0 12px 30px rgba(0,0,0,.2); }
@@ -94,10 +94,10 @@
     .dessert-card:nth-child(4) .dessert-art { background: linear-gradient(140deg, #f7eddf, #f1e9f5); }
     .dessert-card:nth-child(5) .dessert-art { background: linear-gradient(140deg, #ece8f4, #f8e9ed); }
     .dessert-card:nth-child(6) .dessert-art { background: linear-gradient(140deg, #f5eedc, #eee8f2); }
-    .dessert-content { padding: 18px 19px 20px; }
+    .dessert-content { display: flex; flex: 1; flex-direction: column; padding: 18px 19px 20px; }
     .dessert-content h3 { min-height: 48px; margin: 0 0 6px; font-size: 17px; line-height: 1.4; }
     .dessert-content p { min-height: 40px; margin: 0; color: var(--muted); font-size: 13px; }
-    .price { display: inline-block; margin-top: 11px; color: var(--lavender); font-weight: 800; font-size: 16px; }
+    .price { display: inline-block; margin-top: auto; padding-top: 11px; color: var(--lavender); font-weight: 800; font-size: 16px; }
     .builder-grid { display: grid; grid-template-columns: .9fr 1.1fr; gap: 50px; align-items: center; }
     .builder-copy h2 { max-width: 450px; margin: 9px 0 15px; font-family: Georgia, "Times New Roman", serif; font-size: clamp(31px, 4vw, 44px); line-height: 1.15; font-weight: 600; }
     .builder-copy p { color: var(--muted); }
@@ -161,7 +161,8 @@
       .dessert-card { min-height: 0; border-radius: 16px; }
       .dessert-art { height: 135px; font-size: 43px; }
       .gallery-grid { grid-template-columns: 1fr 1fr; gap: 11px; }
-      .gallery-item, .gallery-item img { min-height: 210px; }
+      .gallery-item { min-height: 0; }
+      .gallery-item img { min-height: 0; }
       .hero-photo { height: 285px; border-radius: 21px; }
       .pickup-photo { height: 210px; }
       .dessert-content { padding: 13px 12px 15px; }
@@ -224,11 +225,11 @@
           <p>Каждый десерт готовим небольшими партиями, чтобы он был по-настоящему свежим.</p>
         </div>
         <div class="dessert-grid">
-          <article class="dessert-card"><div class="dessert-art"><img src="./55.png" alt="Бенто-торт с кремовым декором и лентами" loading="lazy" /></div><div class="dessert-content"><h3>Бенто-торт с кремовыми цветами</h3><p>Надпись на ваш выбор. Можно дополнить набором капкейков.</p><span class="price">от 1 200 ₽</span></div></article>
+          <article class="dessert-card no-image"><div class="dessert-content"><h3>Бенто-торт с кремовыми цветами</h3><p>Надпись на ваш выбор. Можно дополнить набором капкейков.</p><span class="price">от 1 200 ₽</span></div></article>
           <article class="dessert-card no-image"><div class="dessert-content"><h3>Торт «Киви»</h3><p>Ванильный бисквит, крем-чиз и яркое киви конфи.</p><span class="price">от 1 300 ₽</span></div></article>
           <article class="dessert-card no-image"><div class="dessert-content"><h3>«Клубника-пломбир»</h3><p>Нежный сливочный вкус с ягодным декором.</p><span class="price">от 1 200 ₽</span></div></article>
-          <article class="dessert-card"><div class="dessert-art"><img src="./star.jpg" alt="Муссовые пирожные" loading="lazy" /></div><div class="dessert-content"><h3>Муссовые пирожные</h3><p>Манго, персик-вишня, арахис или фисташка.</p><span class="price">380–400 ₽</span></div></article>
-          <article class="dessert-card"><div class="dessert-art"><img src="./11yo.png" alt="Индивидуальный торт по заказу" loading="lazy" /></div><div class="dessert-content"><h3>Торт по вашему эскизу</h3><p>Свадебный, на 14-летие, фигурный и любой особенный.</p><span class="price">Расчёт по весу</span></div></article>
+          <article class="dessert-card no-image"><div class="dessert-content"><h3>Муссовые пирожные</h3><p>Манго, персик-вишня, арахис или фисташка.</p><span class="price">380–400 ₽</span></div></article>
+          <article class="dessert-card no-image"><div class="dessert-content"><h3>Торт по вашему эскизу</h3><p>Свадебный, на 14-летие, фигурный и любой особенный.</p><span class="price">Расчёт по весу</span></div></article>
           <article class="dessert-card no-image"><div class="dessert-content"><h3>Мастер-классы</h3><p>Для начинающих кондитеров — учимся создавать красоту.</p><span class="price">Запись в группу</span></div></article>
         </div>
       </div>
